@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ event.title }} - CSAN{% endblock %}
+
+{% block content %}
+<section class="bg-gradient-to-r from-[#349932] to-[#2a7929] text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <a href="/events" class="text-green-100 hover:text-white transition">← Back to Events</a>
+    </div>
+</section>
+
+<section class="py-16 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        {% if event.image_url %}
+        <img src="{{ event.image_url }}" alt="{{ event.title }}" class="w-full h-96 object-cover rounded-lg mb-8">
+        {% endif %}
+        
+        <h1 class="text-5xl font-bold text-gray-900 mb-6">{{ event.title }}</h1>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12 p-6 bg-gray-50 rounded-lg">
+            <div>
+                <p class="text-gray-600 text-sm mb-1">Date & Time</p>
+                <p class="text-2xl font-bold text-[#349932]">{{ event.date.strftime('%B %d, %Y') }}</p>
+                <p class="text-gray-600">{{ event.date.strftime('%I:%M %p') }}</p>
+            </div>
+            <div>
+                <p class="text-gray-600 text-sm mb-1">Location</p>
+                <p class="text-2xl font-bold text-[#349932]">{{ event.location }}</p>
+            </div>
+            <div>
+                {% if event.registration_link %}
+                <a href="{{ event.registration_link }}" target="_blank" class="bg-red-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-red-700 transition block text-center">
+                    Register Now
+                </a>
+                {% else %}
+                <button disabled class="bg-gray-400 text-white px-6 py-3 rounded-lg font-semibold block w-full text-center cursor-not-allowed">
+                    Registration Closed
+                </button>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="prose max-w-none">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">About This Event</h2>
+            <p class="text-gray-700 leading-relaxed whitespace-pre-wrap">{{ event.description }}</p>
+        </div>
+        
+        <div class="mt-16 pt-8 border-t">
+            <a href="/events" class="text-red-600 font-semibold hover:text-red-700 transition">
+                ← Back to All Events
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

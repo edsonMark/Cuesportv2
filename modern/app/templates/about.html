@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+
+{% block title %}About CSAN - Cue Sports Association of Nigeria{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="bg-gradient-to-r from-[#349932] to-[#2a7929] text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h1 class="text-4xl font-bold mb-4">About CSAN</h1>
+        <p class="text-xl text-green-100">Learn about our organization and mission</p>
+    </div>
+</section>
+
+<!-- Featured Image -->
+<section class="py-8 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <img src="/static/images/about-us.jpg" alt="Pool Balls - Cue Sports" class="w-full h-auto rounded-lg shadow-lg object-cover">
+    </div>
+</section>
+
+<!-- Content -->
+<section class="py-16 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-6">Our Story</h2>
+        
+        <p class="text-gray-700 leading-relaxed mb-6">
+            The Cue Sports Association of Nigeria (CSAN) was formed in 1999 with a vision to develop and promote 
+            cue sports in Nigeria. After being formally registered with the Corporate Affairs Commission (CAC) in 2005, 
+            CSAN established itself as the sole affiliate member of the All African Pool Association (AAPA) and 
+            automatically became a member of the World Pool – Billiards Association (WPA).
+        </p>
+        
+        <p class="text-gray-700 leading-relaxed mb-6">
+            As an affiliate of these prestigious international bodies, CSAN uses its position and opportunities to 
+            organize accredited competitions locally and ensure that our association members represent Nigeria in 
+            internationally organized pool, snooker, and billiard games and events.
+        </p>
+        
+        <h2 class="text-3xl font-bold text-gray-900 mb-6 mt-12">Our Objectives</h2>
+        
+        <ul class="space-y-4 text-gray-700">
+            <li class="flex items-start">
+                <span class="text-[#349932] font-bold mr-4">✓</span>
+                <span>Develop the game of cue sports in Nigeria and increase its national relevance</span>
+            </li>
+            <li class="flex items-start">
+                <span class="text-[#349932] font-bold mr-4">✓</span>
+                <span>Give hope to players and enthusiasts through organized competitions and development programs</span>
+            </li>
+            <li class="flex items-start">
+                <span class="text-[#349932] font-bold mr-4">✓</span>
+                <span>Bring together all stakeholders under the same umbrella for unified growth</span>
+            </li>
+            <li class="flex items-start">
+                <span class="text-[#349932] font-bold mr-4">✓</span>
+                <span>Promote international representation for Nigerian players</span>
+            </li>
+            <li class="flex items-start">
+                <span class="text-[#349932] font-bold mr-4">✓</span>
+                <span>Maintain the highest standards of fair play and sportsmanship</span>
+            </li>
+        </ul>
+        
+        <h2 class="text-3xl font-bold text-gray-900 mb-6 mt-12">Organizational Affiliations</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- AAPA -->
+            <div class="bg-white rounded-lg p-6 text-center shadow-md hover:shadow-lg transition">
+                <img src="/static/images/aapa.jpg" alt="AAPA Logo" class="h-24 w-auto mx-auto mb-4 object-contain">
+                <h3 class="font-bold text-gray-900 mb-2">AAPA</h3>
+                <p class="text-sm text-gray-600">All African Pool Association</p>
+                <p class="text-xs text-gray-500 mt-2">Official Affiliate Member</p>
+            </div>
+            
+            <!-- WPA -->
+            <div class="bg-white rounded-lg p-6 text-center shadow-md hover:shadow-lg transition">
+                <img src="/static/images/wpa.jpg" alt="WPA Logo" class="h-24 w-auto mx-auto mb-4 object-contain">
+                <h3 class="font-bold text-gray-900 mb-2">WPA</h3>
+                <p class="text-sm text-gray-600">World Pool – Billiards Association</p>
+                <p class="text-xs text-gray-500 mt-2">International Member</p>
+            </div>
+            
+            <!-- WCBS -->
+            <div class="bg-white rounded-lg p-6 text-center shadow-md hover:shadow-lg transition">
+                <img src="/static/images/wcbs.jpg" alt="WCBS Logo" class="h-24 w-auto mx-auto mb-4 object-contain">
+                <h3 class="font-bold text-gray-900 mb-2">WCBS</h3>
+                <p class="text-sm text-gray-600">World Confederation of Billiards Sports</p>
+                <p class="text-xs text-gray-500 mt-2">Member Federation</p>
+            </div>
+            
+            <!-- SCOALE -->
+            <div class="bg-white rounded-lg p-6 text-center shadow-md hover:shadow-lg transition">
+                <img src="/static/images/scoale.jpg" alt="SCOALE Logo" class="h-24 w-auto mx-auto mb-4 object-contain">
+                <h3 class="font-bold text-gray-900 mb-2">SCOALE</h3>
+                <p class="text-sm text-gray-600">Southern Confederation of African Lawn Experts</p>
+                <p class="text-xs text-gray-500 mt-2">Affiliated Organization</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Next Steps -->
+<section class="bg-gray-50 py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-3xl font-bold text-gray-900 mb-6">Join Our Community</h2>
+        <p class="text-gray-700 mb-8">
+            Become a part of Nigeria's leading cue sports organization and access opportunities to grow your skills 
+            and compete at the highest levels.
+        </p>
+        <a href="/register" class="bg-[#349932] text-white px-8 py-3 rounded-lg font-semibold hover:bg-[#2a7929] transition inline-block">
+            Register Now
+        </a>
+    </div>
+</section>
+
+{% endblock %}

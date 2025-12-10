@@ -1,0 +1,191 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Cue Sports Association of Nigeria{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="bg-gradient-to-r from-[#349932] to-[#2a7929] text-white py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="text-5xl md:text-6xl font-bold mb-6">Welcome to CSAN</h1>
+        <p class="text-xl md:text-2xl text-green-100 mb-8 max-w-3xl mx-auto">
+            Cue Sports Association of Nigeria - Developing Excellence in Billiards, Snooker, and Pool
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="/register" class="bg-white text-[#349932] px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition">
+                Join Us Today
+            </a>
+            <a href="/events" class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-[#349932] transition">
+                View Events
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div>
+                <h2 class="text-4xl font-bold text-gray-900 mb-6">About CSAN</h2>
+                <p class="text-gray-600 mb-4 leading-relaxed">
+                    Formed in 1999 and formally registered with CAC in 2005, CSAN is the sole affiliate member 
+                    of AAPA (All African Pool Association) in Nigeria and automatically a member of the WPA 
+                    (World Pool – Billiards Association).
+                </p>
+                <p class="text-gray-600 mb-6 leading-relaxed">
+                    Our objective is to develop the game, increase its acceptance in the country, and take 
+                    cue sports to another level by bringing together all stakeholders under the same umbrella.
+                </p>
+                <a href="/about" class="text-[#349932] font-semibold hover:text-[#2a7929] transition">
+                    Learn More About Us →
+                </a>
+            </div>
+            <div class="bg-gradient-to-br from-[#349932] to-[#2a7929] rounded-lg p-12 text-white">
+                <div class="text-5xl mb-4">♠ ♥ ♦ ♣</div>
+                <h3 class="text-2xl font-bold mb-4">Our Mission</h3>
+                <p class="mb-6">
+                    To develop, promote, and organize world-class cue sports competitions while maintaining 
+                    the highest standards of fair play and sportsmanship in Nigeria.
+                </p>
+                <a href="/mission" class="text-green-100 hover:text-white transition font-semibold">
+                    Full Mission Statement →
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Join Section -->
+<section class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-4xl font-bold text-center text-gray-900 mb-12">Why Join CSAN?</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-white rounded-lg p-8 shadow-md hover:shadow-lg transition">
+                <div class="text-4xl mb-4">🏆</div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">Pathways to Success</h3>
+                <p class="text-gray-600">
+                    Access to local, national, and international tournament opportunities. We create 
+                    pathways for talented Nigerian players to showcase their skills.
+                </p>
+            </div>
+            
+            <div class="bg-white rounded-lg p-8 shadow-md hover:shadow-lg transition">
+                <div class="text-4xl mb-4">🤝</div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">Sportsmanship</h3>
+                <p class="text-gray-600">
+                    We champion fair play, respect for opponents, and adherence to the highest ethical 
+                    standards in every competition.
+                </p>
+            </div>
+            
+            <div class="bg-white rounded-lg p-8 shadow-md hover:shadow-lg transition">
+                <div class="text-4xl mb-4">📈</div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">Future Investment</h3>
+                <p class="text-gray-600">
+                    Your membership directly supports initiatives to develop young talent and raise the 
+                    standard of billiards in Nigeria.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Latest Events -->
+<section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-4xl font-bold text-gray-900 mb-12">Upcoming Events</h2>
+        
+        {% if events %}
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {% for event in events %}
+                {% include 'components/event_card.html' %}
+            {% endfor %}
+        </div>
+        
+        <div class="text-center mt-12">
+            <a href="/events" class="bg-red-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-red-700 transition">
+                View All Events
+            </a>
+        </div>
+        {% else %}
+        <div class="bg-gray-50 rounded-lg p-12 text-center">
+            <p class="text-gray-600 text-lg">No upcoming events at this time. Check back soon!</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Latest News -->
+<section class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-4xl font-bold text-gray-900 mb-12">Latest News</h2>
+        
+        {% if news %}
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {% for article in news %}
+                {% include 'components/news_card.html' %}
+            {% endfor %}
+        </div>
+        
+        <div class="text-center mt-12">
+            <a href="/news" class="text-red-600 font-semibold hover:text-red-700 transition">
+                Read All News →
+            </a>
+        </div>
+        {% else %}
+        <div class="bg-white rounded-lg p-12 text-center">
+            <p class="text-gray-600 text-lg">No news articles yet. Stay tuned!</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-4xl font-bold text-center text-gray-900 mb-12">Member Testimonials</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="bg-gray-50 rounded-lg p-8">
+                <div class="flex items-center mb-4">
+                    <div class="flex text-yellow-400">⭐⭐⭐⭐⭐</div>
+                </div>
+                <p class="text-gray-700 italic mb-4">
+                    "As a young player just starting out, the support and guidance I've received from this 
+                    association have been invaluable. They don't just focus on winning; they teach you how to 
+                    win with grace and lose with dignity."
+                </p>
+                <p class="font-semibold text-gray-900">Aisha K.</p>
+                <p class="text-gray-600 text-sm">Abuja</p>
+            </div>
+            
+            <div class="bg-gray-50 rounded-lg p-8">
+                <div class="flex items-center mb-4">
+                    <div class="flex text-yellow-400">⭐⭐⭐⭐⭐</div>
+                </div>
+                <p class="text-gray-700 italic mb-4">
+                    "I've been playing billiards for years, and this association is a breath of fresh air. 
+                    Their commitment to promoting sportsmanship is evident in everything they do. Highly recommended!"
+                </p>
+                <p class="font-semibold text-gray-900">Emeka S.</p>
+                <p class="text-gray-600 text-sm">Port Harcourt</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="bg-red-600 text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-4xl font-bold mb-6">Ready to Join the Game?</h2>
+        <p class="text-xl text-red-100 mb-8 max-w-3xl mx-auto">
+            Become a member of CSAN today and be part of Nigeria's premier cue sports organization.
+        </p>
+        <a href="/register" class="bg-white text-red-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition inline-block">
+            Register Now
+        </a>
+    </div>
+</section>
+
+{% endblock %}

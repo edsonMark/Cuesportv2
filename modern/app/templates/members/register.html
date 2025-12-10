@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+
+{% block title %}Member Registration - CSAN{% endblock %}
+
+{% block content %}
+<section class="bg-gradient-to-r from-[#349932] to-[#2a7929] text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h1 class="text-4xl font-bold mb-4">Join CSAN</h1>
+        <p class="text-xl text-green-100">Become a member of Nigeria's premier cue sports organization</p>
+    </div>
+</section>
+
+<section class="py-16 bg-gray-50">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-lg shadow-lg p-8">
+            <form 
+                hx-post="/register"
+                hx-target="#form-container"
+                hx-swap="outerHTML"
+                method="POST"
+                class="space-y-6"
+                id="form-container">
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="first_name" class="block text-sm font-medium text-gray-700 mb-2">First Name *</label>                    <input 
+                        type="text" 
+                        name="first_name" 
+                        id="first_name"
+                        required
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#349932] focus:border-transparent transition">
+                    </div>
+                    <div>
+                        <label for="last_name" class="block text-sm font-medium text-gray-700 mb-2">Last Name *</label>                    <input 
+                        type="text" 
+                        name="last_name" 
+                        id="last_name"
+                        required
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#349932] focus:border-transparent transition">
+                    </div>
+                </div>
+                
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
+                    <input 
+                        type="email" 
+                        name="email" 
+                        id="email"
+                        required
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#349932] focus:border-transparent transition">
+                </div>
+                
+                <div>
+                    <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">Phone Number *</label>
+                    <input 
+                        type="tel" 
+                        name="phone" 
+                        id="phone"
+                        required
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#349932] focus:border-transparent transition">
+                </div>
+                
+                <div>
+                    <label for="skill_level" class="block text-sm font-medium text-gray-700 mb-2">Skill Level *</label>
+                    <select 
+                        name="skill_level" 
+                        id="skill_level"
+                        required
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#349932] focus:border-transparent transition">
+                        <option value="">-- Select Your Skill Level --</option>
+                        <option value="beginner">Beginner - Just starting out</option>
+                        <option value="intermediate">Intermediate - Played regularly</option>
+                        <option value="advanced">Advanced - Competitive player</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label for="state" class="block text-sm font-medium text-gray-700 mb-2">State/Region *</label>
+                    <select 
+                        name="state" 
+                        id="state"
+                        required
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#349932] focus:border-transparent transition">
+                        <option value="">-- Select Your State --</option>
+                        <option value="Lagos">Lagos</option>
+                        <option value="Abuja">Abuja</option>
+                        <option value="Port Harcourt">Port Harcourt</option>
+                        <option value="Kano">Kano</option>
+                        <option value="Ibadan">Ibadan</option>
+                        <option value="Benin">Benin</option>
+                        <option value="Calabar">Calabar</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                
+                <button 
+                    type="submit"
+                    class="w-full bg-[#349932] text-white py-3 rounded-lg font-semibold hover:bg-[#2a7929] transition flex items-center justify-center"
+                    hx-indicator="#loading">
+                    <span hx-indicator="#loading" class="htmx-indicator hidden mr-2">
+                        <svg class="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                    </span>
+                    Register Now
+                </button>
+                
+                <p class="text-gray-600 text-center text-sm">
+                    <span class="text-[#349932]">*</span> Required fields
+                </p>
+            </form>
+        </div>
+        
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white rounded-lg p-6 text-center">
+                <p class="text-3xl mb-2">🏆</p>
+                <h3 class="font-bold text-gray-900 mb-2">Access Events</h3>
+                <p class="text-gray-600 text-sm">Participate in tournaments and competitions</p>
+            </div>
+            <div class="bg-white rounded-lg p-6 text-center">
+                <p class="text-3xl mb-2">🤝</p>
+                <h3 class="font-bold text-gray-900 mb-2">Join Community</h3>
+                <p class="text-gray-600 text-sm">Connect with fellow cue sports enthusiasts</p>
+            </div>
+            <div class="bg-white rounded-lg p-6 text-center">
+                <p class="text-3xl mb-2">🌍</p>
+                <h3 class="font-bold text-gray-900 mb-2">International Recognition</h3>
+                <p class="text-gray-600 text-sm">Represent Nigeria on the global stage</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

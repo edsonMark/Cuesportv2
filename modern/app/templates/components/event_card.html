@@ -1,0 +1,32 @@
+<!-- Event Card Component -->
+<div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition">
+    {% if event.image_url %}
+    <img src="{{ event.image_url }}" alt="{{ event.title }}" class="w-full h-48 object-cover">
+    {% else %}
+    <div class="w-full h-48 bg-gradient-to-r from-[#349932] to-[#2a7929] flex items-center justify-center">
+        <span class="text-white text-4xl">♠</span>
+    </div>
+    {% endif %}
+    
+    <div class="p-6">
+        <div class="flex items-start justify-between mb-3">
+            <h3 class="text-xl font-bold text-gray-900 flex-1">{{ event.title }}</h3>
+            <span class="text-sm bg-green-100 text-[#349932] px-3 py-1 rounded-full">
+                {{ event.date.strftime('%b %d') }}
+            </span>
+        </div>
+        
+        <p class="text-gray-600 mb-4">{{ event.description[:100] }}...</p>
+        
+        <div class="flex items-center text-gray-500 text-sm mb-4">
+            <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+            </svg>
+            {{ event.location }}
+        </div>
+        
+        <a href="/events/{{ event.id }}" class="text-[#349932] font-semibold hover:text-[#2a7929] transition">
+            View Details →
+        </a>
+    </div>
+</div>

@@ -1,0 +1,10 @@
+<!-- Hero Section Component -->
+<section class="bg-gradient-to-r from-red-600 to-red-700 text-white py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="text-5xl md:text-6xl font-bold mb-6">{% block hero_title %}{% endblock %}</h1>
+        <p class="text-xl md:text-2xl text-red-100 mb-8 max-w-3xl mx-auto">
+            {% block hero_subtitle %}{% endblock %}
+        </p>
+        {% block hero_cta %}{% endblock %}
+    </div>
+</section>

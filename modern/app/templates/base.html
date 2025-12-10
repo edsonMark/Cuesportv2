@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Cue Sports Association of Nigeria{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <style>
+        :root {
+            --primary-color: #349932;
+            --primary-light: #4fb949;
+            --primary-dark: #2a7929;
+        }
+        
+        .btn-primary {
+            background-color: #349932;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2a7929;
+        }
+        
+        .bg-primary {
+            background-color: #349932;
+        }
+        
+        .text-primary {
+            color: #349932;
+        }
+        
+        .hover-primary:hover {
+            color: #349932;
+        }
+    </style>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23349932'/><circle cx='50' cy='50' r='40' fill='%23ffffff'/><circle cx='50' cy='50' r='8' fill='%23349932'/></svg>">
+</head>
+<body class="bg-gray-50 text-gray-900">
+    <!-- Header -->
+    {% include 'components/navbar.html' %}
+    
+    <!-- Main Content -->
+    <main class="min-h-screen">
+        {% block content %}{% endblock %}
+    </main>
+    
+    <!-- Footer -->
+    {% include 'components/footer.html' %}
+    
+    <script>
+        // HTMX configuration
+        htmx.config.historyCacheSize = 0;
+        
+        // Toast notifications
+        document.addEventListener('htmx:afterRequest', function(event) {
+            const xhr = event.detail.xhr;
+            if (xhr.status >= 200 && xhr.status < 300) {
+                showToast('Success!', 'success');
+            } else if (xhr.status >= 400) {
+                showToast('An error occurred', 'error');
+            }
+        });
+        
+        function showToast(message, type = 'info') {
+            const bgColor = {
+                'success': 'bg-green-500',
+                'error': 'bg-red-500',
+                'info': 'bg-blue-500'
+            }[type];
+            
+            const toast = document.createElement('div');
+            toast.className = `fixed top-4 right-4 ${bgColor} text-white px-6 py-3 rounded-lg shadow-lg z-50`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => toast.remove(), 3000);
+        }
+    </script>
+</body>
+</html>

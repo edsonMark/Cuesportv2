@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}News & Updates - CSAN{% endblock %}
+
+{% block content %}
+<section class="bg-gradient-to-r from-red-600 to-red-700 text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h1 class="text-4xl font-bold mb-4">News & Updates</h1>
+        <p class="text-xl text-red-100">Latest news from CSAN</p>
+    </div>
+</section>
+
+<section class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {% if articles.items %}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for article in articles.items %}
+                {% include 'components/news_card.html' %}
+            {% endfor %}
+        </div>
+        
+        <!-- Pagination -->
+        {% if articles.pages > 1 %}
+        <div class="flex justify-center gap-2 mt-12">
+            {% if articles.has_prev %}
+            <a href="?page={{ articles.prev_num }}" class="px-4 py-2 border border-gray-300 rounded hover:bg-gray-100">← Previous</a>
+            {% endif %}
+            
+            {% for page_num in articles.iter_pages() %}
+                {% if page_num %}
+                    {% if page_num == articles.page %}
+                    <span class="px-4 py-2 bg-red-600 text-white rounded">{{ page_num }}</span>
+                    {% else %}
+                    <a href="?page={{ page_num }}" class="px-4 py-2 border border-gray-300 rounded hover:bg-gray-100">{{ page_num }}</a>
+                    {% endif %}
+                {% endif %}
+            {% endfor %}
+            
+            {% if articles.has_next %}
+            <a href="?page={{ articles.next_num }}" class="px-4 py-2 border border-gray-300 rounded hover:bg-gray-100">Next →</a>
+            {% endif %}
+        </div>
+        {% endif %}
+        {% else %}
+        <div class="bg-white rounded-lg p-12 text-center">
+            <p class="text-gray-600 text-lg">No news articles yet. Stay tuned!</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
